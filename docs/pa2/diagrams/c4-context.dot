@@ -1,0 +1,11 @@
+digraph G { rankdir=TB; splines=true; nodesep=0.4; ranksep=0.7; pad=0.3; fontname="Helvetica"; labelloc=t; labeljust=l; fontsize=14;
+ label=<<B>C4 level 1: System context. Online Doctor Appointment System</B><BR ALIGN="LEFT"/>Legend: person = white box; software system = blue box; external system = grey box; arrows are labeled with the interaction.<BR ALIGN="LEFT"/>>;
+ node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#EEF3FA", color="#1F3A5F", margin="0.15,0.1"];
+ edge [fontname="Helvetica", fontsize=9, color="#444444"];
+
+ P [label="Patient\n[person]", fillcolor="#FFFFFF"]; D [label="Doctor\n[person]", fillcolor="#FFFFFF"]; A [label="Clinic administrator\n[person]", fillcolor="#FFFFFF"];
+ S [label="Online Doctor Appointment System\n[software system]\nslot search and ranking, booking, referrals", fillcolor="#CFE0F5", margin="0.3,0.2"];
+ M [label="Email server (SMTP)\n[external system]", fillcolor="#E6E6E6"];
+ P -> S [label="search slots, book, cancel,\nview referrals"]; D -> S [label="view schedule,\nissue and close referrals"]; A -> S [label="manage doctors,\nschedules, vacations"];
+ S -> M [label="reminders and notices (SMTP)"]; M -> P [label="e-mail", style=dashed];
+}

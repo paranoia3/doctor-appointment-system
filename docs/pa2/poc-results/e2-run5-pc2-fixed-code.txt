@@ -1,0 +1,44 @@
+{
+  "full (hold + lock + constraint)": {
+    "runs_with_exactly_one_appointment": "10/10",
+    "http_201": 10,
+    "http_409": 990,
+    "http_5xx": 0,
+    "holds_left": 0,
+    "p95_ms": 216.4,
+    "median_ms": 71.6,
+    "max_ms": 294.5
+  },
+  "no hold (lock + constraint)": {
+    "runs_with_exactly_one_appointment": "10/10",
+    "http_201": 10,
+    "http_409": 990,
+    "http_5xx": 0,
+    "holds_left": 0,
+    "p95_ms": 316.0,
+    "median_ms": 104.2,
+    "max_ms": 434.1
+  },
+  "no lock (hold + constraint)": {
+    "runs_with_exactly_one_appointment": "10/10",
+    "http_201": 10,
+    "http_409": 990,
+    "http_5xx": 0,
+    "holds_left": 0,
+    "p95_ms": 190.0,
+    "median_ms": 74.7,
+    "max_ms": 271.5
+  },
+  "constraint only (baseline)": {
+    "runs_with_exactly_one_appointment": "10/10",
+    "http_201": 10,
+    "http_409": 990,
+    "http_5xx": 0,
+    "holds_left": 0,
+    "p95_ms": 380.5,
+    "median_ms": 99.0,
+    "max_ms": 485.4
+  }
+}
+
+p95 added by hold + lock over the constraint alone: -164.1 ms

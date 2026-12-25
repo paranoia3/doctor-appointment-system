@@ -1,0 +1,33 @@
+# Proof of concept only: tests and experiment E2. The full system gets its own file (BL-01).
+name: dap-poc
+services:
+  db:
+    image: postgres:16-alpine
+    # The concurrency tests open more than 100 connections, the PostgreSQL default limit.
+    command: ["postgres", "-c", "max_connections=200"]
+    environment:
+      POSTGRES_USER: dap
+      POSTGRES_PASSWORD: dap
+      POSTGRES_DB: dap
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dap -h 127.0.0.1"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+  app:
+    build: .
+    environment:
+      POSTGRES_HOST: db
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy

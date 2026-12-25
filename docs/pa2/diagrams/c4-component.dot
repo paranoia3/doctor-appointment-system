@@ -1,0 +1,19 @@
+digraph G { rankdir=TB; splines=true; nodesep=0.4; ranksep=0.7; pad=0.3; fontname="Helvetica"; labelloc=t; labeljust=l; fontsize=14;
+ label=<<B>C4 level 3: Components of the REST API container</B><BR ALIGN="LEFT"/>Legend: blue box = Django module (same names as in src/backend); cylinder = data store; arrows are labeled with the call or data.<BR ALIGN="LEFT"/>>;
+ node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#EEF3FA", color="#1F3A5F", margin="0.15,0.1"];
+ edge [fontname="Helvetica", fontsize=9, color="#444444"];
+
+ W [label="Web app\n[container]", fillcolor="#E6E6E6"];
+ subgraph cluster_a { label="REST API (Django REST Framework, /api/v1)"; style=rounded; color="#1F3A5F"; fontsize=11;
+  L [label="API layer\nviews, JWT authentication,\nrole permissions"];
+  ACC [label="accounts\nusers, roles, login"]; CAT [label="catalog\nclinics, specialties, doctors"];
+  SCH [label="scheduling\nslot generation and ranking"]; BOOK [label="booking\nhold, appointments,\ncancel, reschedule", fillcolor="#FDE3E0", color="#B3261E", penwidth=2];
+  REF [label="referrals\nissue, statuses, expiry"]; NOT [label="notifications\nreminders, notices"];
+ }
+ PG [label="PostgreSQL", shape=cylinder, fillcolor="#E3F3E6"]; RD [label="Redis", shape=cylinder, fillcolor="#FFF4D6"];
+ W -> L [label="HTTPS/JSON + JWT"];
+ L -> ACC [label="login, register"]; L -> CAT [label="catalog, filters"]; L -> SCH [label="nearest slots"]; L -> BOOK [label="hold, book, cancel"]; L -> REF [label="referrals"];
+ SCH -> CAT [label="doctors, locations"]; BOOK -> SCH [label="slot is free?"]; BOOK -> REF [label="referral active?"]; BOOK -> NOT [label="enqueue notice"]; REF -> NOT [label="expiry notice"];
+ ACC -> PG; CAT -> PG; SCH -> PG [label="schedules,\nappointments"]; BOOK -> PG [label="FOR UPDATE, INSERT"]; REF -> PG;
+ BOOK -> RD [label="SET NX EX 300"]; NOT -> RD [label="enqueue Celery task"];
+}

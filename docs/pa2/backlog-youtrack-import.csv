@@ -1,0 +1,37 @@
+Summary,Description,Priority,Estimation (h),Assignee,Sprint
+"BL-01 NFR-7 Docker Compose (db, redis, backend, worker, frontend) and CI on every pull request",Requirements: NFR-7,Must,6,Yerkegali Yergali,1
+"BL-02 FR-2, FR-3 Data model: 10 MVP entities, migrations, btree_gist and exclusion constraint","Requirements: FR-2, FR-3",Must,6,Yerkegali Yergali,1
+"BL-03 FR-1, NFR-4 Registration, login, JWT, password hashing","Requirements: FR-1, NFR-4",Must,6,Yerkegali Yergali,1
+"BL-05 FR-2 Catalog API: clinics, doctors, specialties, filters",Requirements: FR-2,Must,4,Yerkegali Yergali,1
+"BL-09 FR-5, FR-6, NFR-1 Slot hold and booking with row lock and exclusion constraint (from the proof of concept)","Requirements: FR-5, FR-6, NFR-1",Must,5,Yerkegali Yergali,1
+BL-10 FR-7 Cancellation of an appointment,Requirements: FR-7,Must,3,Yerkegali Yergali,1
+"BL-25 FR-1 Frontend scaffold, routing, API client, login and registration screens",Requirements: FR-1,Must,8,Aigerim Askarova,1
+"BL-26 FR-2, FR-3, FR-5, FR-6 Screens: specialty choice, top-5 slots, hold timer, booking confirmation","Requirements: FR-2, FR-3, FR-5, FR-6",Must,14,Aigerim Askarova,1
+BL-34 — PA2 package and MTR preparation (each member),Requirements: —,Must,13,Both,1
+"BL-04 NFR-5 Role-based permissions for patient, doctor, administrator",Requirements: NFR-5,Must,3,Yerkegali Yergali,2
+"BL-06 NFR-2, NFR-3 Synthetic data generator: 5 clinics, 30 doctors, 200 patients; a larger set with 100 doctors for NFR-2","Requirements: NFR-2, NFR-3",Must,6,Aigerim Askarova,2
+"BL-07 FR-3, FR-16 Slot generation from schedule templates minus exceptions and appointments","Requirements: FR-3, FR-16",Must,5,Yerkegali Yergali,2
+"BL-08 FR-3, FR-4 Slot search and ranking: top 5, score 0.6 / 0.3 / 0.1","Requirements: FR-3, FR-4",Must,8,Yerkegali Yergali,2
+"BL-12 FR-9, FR-10, FR-13 Referrals: issue, referral-gated booking, statuses, list","Requirements: FR-9, FR-10, FR-13",Must,7,Yerkegali Yergali,2
+"BL-13 FR-11, FR-12 Referral expiry job (Celery Beat) and closing after the visit","Requirements: FR-11, FR-12",Must,4,Yerkegali Yergali,2
+"BL-27 FR-7, FR-13 Patient cabinet: appointments, cancellation, referrals and statuses","Requirements: FR-7, FR-13",Must,9,Aigerim Askarova,2
+"BL-29 FR-9, FR-12, FR-14 Doctor screens: day schedule, issue and close referral","Requirements: FR-9, FR-12, FR-14",Must,11,Aigerim Askarova,2
+BL-14 FR-20 E-mail reminder 24 h before the visit (Celery),Requirements: FR-20,Must,4,Yerkegali Yergali,3
+BL-15 FR-21 E-mail notices after booking and cancellation,Requirements: FR-21,Should,3,Yerkegali Yergali,3
+"BL-16 FR-15, FR-16 Administration in Django admin: doctors, schedules, vacations","Requirements: FR-15, FR-16",Must,3,Yerkegali Yergali,3
+BL-18 FR-14 Doctor's schedule API: appointments of one day,Requirements: FR-14,Must,3,Yerkegali Yergali,3
+"BL-19 NFR-2, NFR-3 Load tests (Locust) and performance tuning","Requirements: NFR-2, NFR-3",Must,7,Aigerim Askarova,3
+"BL-20 NFR-6 Backend tests, coverage at least 70%",Requirements: NFR-6,Must,5,Yerkegali Yergali,3
+"BL-21 RQ1 Evaluation of ranking: 500 requests at 40, 60, 80% occupancy, Wilcoxon test",Requirements: RQ1,Must,5,Yerkegali Yergali,3
+"BL-22 RQ2, NFR-1 Evaluation of booking protection: 10 runs of 100 requests, levels switched off one by one","Requirements: RQ2, NFR-1",Must,3,Aigerim Askarova,3
+BL-28 FR-8 Reschedule screen,Requirements: FR-8,Should,3,Aigerim Askarova,3
+BL-31 NFR-8 Usability sessions with 5 participants,Requirements: NFR-8,Should,5,Aigerim Askarova,3
+BL-32 NFR-8 End-to-end tests (Playwright) of the booking scenario,Requirements: NFR-8,Should,5,Aigerim Askarova,3
+"BL-35 — Integration of frontend and backend, bug fixing (each member)",Requirements: —,Must,6,Both,3
+BL-11 FR-8 Atomic rescheduling,Requirements: FR-8,Should,4,Yerkegali Yergali,4
+BL-23 NFR-7 Deployment of the demo and reproducible setup in README,Requirements: NFR-7,Must,2,Yerkegali Yergali,4
+"BL-24 — Final report, slides, demo (backend part)",Requirements: —,Must,6,Yerkegali Yergali,4
+"BL-33 — Final report, slides, demo (frontend part), user guide",Requirements: —,Must,9,Aigerim Askarova,4
+BL-36 — Buffer for defects and supervisor comments (each member),Requirements: —,Must,3,Both,4
+"BL-17 FR-17, FR-18, FR-19 Administrator books and cancels for a patient; clinic appointment list","Requirements: FR-17, FR-18, FR-19",Could,6,Yerkegali Yergali,not planned
+"BL-30 FR-15, FR-17, FR-18, FR-19 Administrator screens: booking for a patient, clinic appointment list","Requirements: FR-15, FR-17, FR-18, FR-19",Could,8,Aigerim Askarova,not planned

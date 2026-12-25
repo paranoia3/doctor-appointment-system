@@ -1,0 +1,20 @@
+digraph G { rankdir=TB; splines=true; nodesep=0.4; ranksep=0.7; pad=0.3; fontname="Helvetica"; labelloc=t; labeljust=l; fontsize=14;
+ label=<<B>C4 level 2: Containers. Online Doctor Appointment System</B><BR ALIGN="LEFT"/>Legend: red box = container with the riskiest part (module booking); blue box = container we build; yellow/green cylinder = data store; grey = external; Docker Compose service names in brackets.<BR ALIGN="LEFT"/>>;
+ node [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, fillcolor="#EEF3FA", color="#1F3A5F", margin="0.15,0.1"];
+ edge [fontname="Helvetica", fontsize=9, color="#444444"];
+
+ P [label="Patient, Doctor,\nClinic administrator\n[persons]", fillcolor="#FFFFFF"];
+ W [label="Web app\n[React + TypeScript, Nginx]\nservice: frontend"];
+ subgraph cluster_b { label="Backend: one Django codebase"; style=rounded; color="#1F3A5F"; fontsize=11;
+  API [label="REST API\n[Django REST Framework, JWT]\nservice: backend\nmodules: accounts, catalog, scheduling,\nBOOKING (riskiest part), referrals, notifications", fillcolor="#FDE3E0", color="#B3261E", penwidth=2.5];
+  ADM [label="Django admin\n[service: backend]"];
+  WK [label="Celery worker\n[service: worker]"]; BT [label="Celery Beat\n[service: beat]"];
+ }
+ PG [label="PostgreSQL\n[service: db]\nexclusion constraint", shape=cylinder, fillcolor="#E3F3E6"];
+ RD [label="Redis\n[service: redis]\nslot hold, Celery broker", shape=cylinder, fillcolor="#FFF4D6"];
+ M [label="Email server (SMTP)\n[external]", fillcolor="#E6E6E6"];
+ P -> W [label="HTTPS (browser)"]; W -> API [label="HTTPS/JSON + JWT"]; P -> ADM [label="administrators: HTTPS", style=dashed];
+ API -> PG [label="SQL: read and write\n(SELECT FOR UPDATE, INSERT)"]; ADM -> PG [label="SQL"];
+ API -> RD [label="SET NX EX 300 (hold);\nenqueue tasks"]; BT -> RD [label="schedule tasks"]; RD -> WK [label="task messages"];
+ WK -> PG [label="SQL: due reminders,\nexpire referrals"]; WK -> M [label="SMTP: e-mails"];
+}

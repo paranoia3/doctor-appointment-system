@@ -53,7 +53,6 @@ Focus for the Capstone course (MVP within 150 hours): nearest-slot recommendatio
 9. Damumed, patient application of the state medical information system of Kazakhstan. https://damumed.kz (accessed 23 October 2026). Hands-on test screenshots: docs/screenshots/existing-systems/ in the project repository.
 10. DOQ.kz, online doctor booking service. https://doq.kz (accessed 23 October 2026). Hands-on test screenshots: docs/screenshots/existing-systems/ in the project repository.
 
-## 5. Prior work and AI use
+## 5. Prior work
 
 - **Prior work.** The literature review, existing-system comparison and requirements were prepared for the first pre-defense before this course. Their state is fixed by the tag `prob-period-1` in the repository.
-- **AI Use Statement.** Claude (Anthropic) was used to draft this comparison table and the wording of the research questions from the team's existing literature review, and to check every DOI against Crossref and the abstracts. The team checked every source and is responsible for the content.

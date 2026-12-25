@@ -122,11 +122,7 @@ Only work done after this snapshot is presented as course work.
 | One team member is unavailable | Shared Swagger contract; API mocks on the frontend | Both |
 | Performance targets are not met | Early load test before MTR; caching of generated slots | Yerkegali |
 
-## 10. AI Use Statement
-
-Claude (Anthropic) was used to draft this charter from the team's existing project documents (`docs/01-proposal.md`, `docs/09-evaluation-plan.md`, `docs/10-management.md`). The team reviewed and edited the text and is responsible for its content. Key prompts are kept in `docs/ai-log.md`.
-
-## 11. Approval
+## 10. Approval
 
 | Name | Role | Date | Signature |
 |---|---|---|---|

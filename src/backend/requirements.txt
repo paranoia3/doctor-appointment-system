@@ -1,0 +1,9 @@
+Django>=5.2,<7
+djangorestframework>=3.15
+psycopg2-binary>=2.9
+redis>=5
+gunicorn>=22
+pytest>=8
+pytest-django>=4.8
+pytest-cov>=5
+requests>=2.32

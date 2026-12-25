@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1840" height="1616" viewBox="0 0 1840 1616" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#3F4652"/>
+    </marker>
+  </defs>
+  <style>
+    .title { font-size: 30px; font-weight: 700; fill: #111827; }
+    .meta { font-size: 21px; fill: #1F2937; }
+    .node { fill: #EDF2F8; stroke: #1E2B45; stroke-width: 2; }
+    .user { fill: #FFFFFF; stroke: #1E2B45; stroke-width: 2; }
+    .risk { fill: #FDE2DF; stroke: #B3261E; stroke-width: 3.5; }
+    .redis { fill: #FFF4D6; stroke: #1E2B45; stroke-width: 2; }
+    .pg { fill: #E3F2E6; stroke: #1E2B45; stroke-width: 2; }
+    .ext { fill: #EFE4F4; stroke: #1E2B45; stroke-width: 2; }
+    .group { fill: none; stroke: #8A8F98; stroke-width: 2; stroke-dasharray: 10 7; }
+    .server { fill: none; stroke: #1E2B45; stroke-width: 2; }
+    .h { font-size: 22px; fill: #111827; }
+    .hb { font-size: 22px; fill: #111827; font-weight: 700; }
+    .grp { font-size: 21px; fill: #1F2937; }
+    .lbl { font-size: 18px; fill: #111827; }
+    .line { stroke: #3F4652; stroke-width: 2; fill: none; marker-end: url(#arrow); }
+    .dash { stroke: #3F4652; stroke-width: 2; fill: none; stroke-dasharray: 9 7; marker-end: url(#arrow); }
+  </style>
+
+  <rect x="0" y="0" width="1840" height="1616" fill="#FFFFFF"/>
+
+  <!-- header -->
+  <text x="50" y="58" class="title">Online Doctor Appointment System: system on one page</text>
+  <text x="50" y="94" class="meta">Team: Yerkegali Yergali (backend), Aigerim Askarova (frontend), SE-2402  |  Supervisor: Zhibek Sarsenova  |  21 December 2026</text>
+
+  <!-- users -->
+  <rect x="440" y="128" width="940" height="140" rx="6" class="group"/>
+  <text x="458" y="156" class="grp">Users</text>
+  <rect x="490" y="176" width="200" height="72" rx="16" class="user"/>
+  <text x="590" y="207" text-anchor="middle" class="h">Patient</text>
+  <text x="590" y="234" text-anchor="middle" class="h">(browser)</text>
+  <rect x="820" y="176" width="200" height="72" rx="16" class="user"/>
+  <text x="920" y="207" text-anchor="middle" class="h">Doctor</text>
+  <text x="920" y="234" text-anchor="middle" class="h">(browser)</text>
+  <rect x="1130" y="176" width="230" height="72" rx="16" class="user"/>
+  <text x="1245" y="207" text-anchor="middle" class="h">Clinic administrator</text>
+  <text x="1245" y="234" text-anchor="middle" class="h">(browser)</text>
+
+  <!-- client -->
+  <rect x="710" y="372" width="420" height="104" rx="18" class="node"/>
+  <text x="920" y="405" text-anchor="middle" class="h">CLIENT</text>
+  <text x="920" y="433" text-anchor="middle" class="h">React + TypeScript</text>
+  <text x="920" y="461" text-anchor="middle" class="h">web application</text>
+
+  <!-- users -> client -->
+  <line x1="590" y1="248" x2="790" y2="368" class="line"/>
+  <text x="668" y="320" text-anchor="end" class="lbl">search, book, cancel</text>
+  <line x1="920" y1="248" x2="920" y2="368" class="line"/>
+  <text x="930" y="300" class="lbl">view schedule,</text>
+  <text x="930" y="322" class="lbl">issue and close referrals</text>
+  <line x1="1245" y1="248" x2="1060" y2="368" class="line"/>
+  <text x="1185" y="320" class="lbl">manage doctors and schedules,</text>
+  <text x="1185" y="342" class="lbl">book for patients</text>
+
+  <!-- server frame -->
+  <rect x="440" y="586" width="960" height="822" rx="18" class="server"/>
+  <text x="460" y="616" class="grp">SERVER (Docker Compose)</text>
+
+  <!-- API -->
+  <rect x="700" y="630" width="440" height="110" rx="18" class="node"/>
+  <text x="920" y="664" text-anchor="middle" class="h">Django REST Framework API</text>
+  <text x="920" y="692" text-anchor="middle" class="h">auth, catalog, slot search</text>
+  <text x="920" y="720" text-anchor="middle" class="h">and ranking, referrals, schedule</text>
+
+  <!-- client <-> API -->
+  <line x1="900" y1="476" x2="900" y2="626" class="line"/>
+  <text x="888" y="520" text-anchor="end" class="lbl">HTTPS/JSON + JWT: login,</text>
+  <text x="888" y="542" text-anchor="end" class="lbl">search request, booking,</text>
+  <text x="888" y="564" text-anchor="end" class="lbl">referral actions</text>
+  <path d="M1140 650 C 1240 600, 1230 500, 1134 448" class="line"/>
+  <text x="1246" y="520" class="lbl">top-5 ranked slots,</text>
+  <text x="1246" y="542" class="lbl">appointments, referral status</text>
+
+  <!-- booking -->
+  <rect x="700" y="850" width="440" height="110" rx="18" class="risk"/>
+  <text x="920" y="884" text-anchor="middle" class="h">Booking service</text>
+  <text x="920" y="912" text-anchor="middle" class="h">(hold + row lock + constraint)</text>
+  <text x="920" y="941" text-anchor="middle" class="hb">RISKIEST PART (Sketch 4)</text>
+
+  <line x1="920" y1="740" x2="920" y2="846" class="line"/>
+  <text x="932" y="790" class="lbl">book / cancel /</text>
+  <text x="932" y="812" class="lbl">reschedule slot</text>
+
+  <!-- redis -->
+  <path d="M470 1036 a140 18 0 0 1 280 0 v110 a140 18 0 0 1 -280 0 z" class="redis"/>
+  <path d="M470 1036 a140 18 0 0 0 280 0" fill="none" stroke="#1E2B45" stroke-width="2"/>
+  <text x="610" y="1086" text-anchor="middle" class="h">Redis</text>
+  <text x="610" y="1114" text-anchor="middle" class="h">slot hold (5 min TTL),</text>
+  <text x="610" y="1140" text-anchor="middle" class="h">Celery broker</text>
+
+  <!-- API -> Redis (dashed) -->
+  <path d="M730 740 C 610 800, 590 920, 595 1012" class="dash"/>
+  <text x="583" y="880" text-anchor="end" class="lbl">enqueue</text>
+  <text x="583" y="902" text-anchor="end" class="lbl">reminder and</text>
+  <text x="583" y="924" text-anchor="end" class="lbl">notice tasks</text>
+
+  <!-- booking -> redis -->
+  <path d="M760 960 C 700 980, 680 990, 670 1014" class="line"/>
+  <text x="740" y="1002" class="lbl">SET hold(slot, patient),</text>
+  <text x="740" y="1024" class="lbl">TTL 5 min</text>
+
+  <!-- postgres (inside compose) -->
+  <path d="M1010 1220 a170 20 0 0 1 340 0 v120 a170 20 0 0 1 -340 0 z" class="pg"/>
+  <path d="M1010 1220 a170 20 0 0 0 340 0" fill="none" stroke="#1E2B45" stroke-width="2"/>
+  <text x="1180" y="1270" text-anchor="middle" class="h">PostgreSQL</text>
+  <text x="1180" y="1298" text-anchor="middle" class="h">13 entities, exclusion</text>
+  <text x="1180" y="1326" text-anchor="middle" class="h">constraint on doctor time</text>
+
+  <!-- booking -> postgres -->
+  <line x1="1000" y1="960" x2="1110" y2="1198" class="line"/>
+  <text x="1062" y="1060" class="lbl">SELECT FOR UPDATE,</text>
+  <text x="1062" y="1082" class="lbl">INSERT appointment</text>
+
+  <!-- API -> postgres -->
+  <path d="M1140 700 C 1360 760, 1370 1000, 1300 1198" class="line"/>
+  <text x="1300" y="1134" text-anchor="end" class="lbl">read doctors, clinics,</text>
+  <text x="1300" y="1156" text-anchor="end" class="lbl">free slots, referrals</text>
+
+  <!-- celery -->
+  <rect x="460" y="1250" width="300" height="90" rx="18" class="node"/>
+  <text x="610" y="1286" text-anchor="middle" class="h">Celery worker + beat</text>
+  <text x="610" y="1314" text-anchor="middle" class="h">reminders, referral expiry</text>
+
+  <line x1="610" y1="1164" x2="610" y2="1246" class="line"/>
+  <text x="622" y="1212" class="lbl">task messages</text>
+
+  <!-- celery -> postgres -->
+  <line x1="760" y1="1300" x2="1006" y2="1290" class="line"/>
+  <text x="880" y="1262" text-anchor="middle" class="lbl">read due reminders,</text>
+  <text x="880" y="1284" text-anchor="middle" class="lbl">expire referrals</text>
+
+  <!-- email -->
+  <rect x="470" y="1480" width="280" height="90" rx="18" class="ext"/>
+  <text x="610" y="1517" text-anchor="middle" class="h">E-mail service</text>
+  <text x="610" y="1545" text-anchor="middle" class="h">(SMTP, external)</text>
+
+  <line x1="610" y1="1340" x2="610" y2="1476" class="line"/>
+  <text x="622" y="1440" class="lbl">reminder and</text>
+  <text x="622" y="1462" class="lbl">notice e-mails</text>
+</svg>

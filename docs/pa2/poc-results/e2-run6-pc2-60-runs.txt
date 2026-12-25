@@ -1,0 +1,41 @@
+{
+  "full (hold + lock + constraint)": {
+    "runs_with_exactly_one_appointment": "60/60",
+    "http_201": 60,
+    "http_409": 5940,
+    "http_5xx": 0,
+    "runs_with_5xx": 0,
+    "holds_left": 0,
+    "p95_ms": 121.1,
+    "median_ms": 66.5,
+    "max_ms": 286.4
+  },
+  "no hold (lock + constraint)": {
+    "runs_with_exactly_one_appointment": "60/60",
+    "http_201": 60,
+    "http_409": 5940,
+    "http_5xx": 0,
+    "runs_with_5xx": 0,
+    "holds_left": 0,
+    "p95_ms": 203.9,
+    "median_ms": 113.9,
+    "max_ms": 463.8
+  }
+}
+exit 0 deadlocks: 0
+{
+  "constraint only (baseline)": {
+    "runs_with_exactly_one_appointment": "60/60",
+    "http_201": 60,
+    "http_409": 5841,
+    "http_5xx": 99,
+    "runs_with_5xx": 1,
+    "holds_left": 0,
+    "p95_ms": 149.0,
+    "median_ms": 82.0,
+    "max_ms": 94277.5
+  }
+}
+exit 0 deadlocks: 99
+
+[exited with code 0]
